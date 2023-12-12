@@ -3,9 +3,10 @@ from utils import *
 def rmsle(y, y_pred):
     return np.sqrt(mean_squared_error(y, y_pred))
 
-#计算预测的目标值和真实值的误差平均百分比
+#计算预测的目标值列表和真实值列表的误差平均百分比
 def mape(y_true, y_pred):
     return np.mean(np.abs((y_pred - y_true) / y_true)) * 100
+    
 
 def valid(model_name,y_pred,y_test):
     #将预测值和真实值进行绘制两条曲线
@@ -40,8 +41,8 @@ y_test_rescaled = scaler.inverse_transform(y_test.numpy().reshape(-1, 1))
 
 # 计算均方根误差
 rmse = np.sqrt(mean_squared_error(y_test_rescaled, y_pred_rescaled))
-mape = np.mean(np.abs((y_pred_rescaled - y_test_rescaled) / y_test_rescaled)) * 100
+mape1 = np.mean(np.abs((y_pred_rescaled - y_test_rescaled) / y_test_rescaled)) * 100
 print(f"Root Mean Squared Error: {rmse}")
-print(f"Mean Absolute Percentage Error: {mape}")
+print(f"Mean Absolute Percentage Error: {mape1}")
 
 valid(model_name,y_pred_rescaled,y_test_rescaled)

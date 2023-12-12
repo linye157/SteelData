@@ -54,9 +54,12 @@ class LSTMInformer(nn.Module):
         return output
 
 data = pd.read_excel('./data/IndustrialData.xlsx', skiprows=1, header=0)
-pred_seq=-2#预测的序列[-3,-2,-1]
+pred_seq=-3 #预测的序列[-3,-2,-1]
 features = data.iloc[:, :-3].values
-targets = data.iloc[:, pred_seq:pred_seq+1].values
+if pred_seq==-1:
+    targets = data.iloc[:, -1:].values
+else:
+    targets = data.iloc[:, pred_seq:pred_seq+1].values
 
 # 数据标准化
 scaler = MinMaxScaler(feature_range=(0, 1))
@@ -65,7 +68,7 @@ targets_scaled = scaler.fit_transform(targets)
 
 
 # 设置时间序列长度
-seq_length = 10
+seq_length = 8
 
 # 创建时序特征和目标数据
 X = create_sequences(features_scaled, seq_length)
@@ -77,7 +80,7 @@ y = torch.tensor(y, dtype=torch.float32)
 
 
 input_size = 30  # 输入特征的维度
-hidden_size = 64  # LSTM和Informer的隐藏层维度
+hidden_size = 8  # LSTM和Informer的隐藏层维度
 output_size = 1  # 输出的维度
 
 
@@ -86,7 +89,7 @@ model = LSTMInformer(input_size, hidden_size, output_size, seq_length)
 
 # 定义损失函数和优化器
 criterion = nn.MSELoss()
-optimizer = optim.Adam(model.parameters(), lr=0.001)
+optimizer = optim.Adam(model.parameters(), lr=0.0001)
 
 # 划分训练集和测试集
 train_size = int(0.8 * len(X))
@@ -95,6 +98,6 @@ X_train, X_test = X[:train_size], X[train_size:]
 y_train, y_test = y[:train_size], y[train_size:]
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-model_name='LSTMInformer'
+model_name='lstm'
 
-model_path=f'./model/lstm{-pred_seq}.pt'
+model_path=f'./model/{model_name}{-pred_seq}+{hidden_size}+{seq_length}.pt'
