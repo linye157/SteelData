@@ -54,7 +54,7 @@ class LSTMInformer(nn.Module):
         return output
 
 data = pd.read_excel('./data/IndustrialData.xlsx', skiprows=1, header=0)
-pred_seq=-3 #预测的序列[-3,-2,-1]
+pred_seq=-1 #预测的序列[-3,-2,-1]
 features = data.iloc[:, :-3].values
 if pred_seq==-1:
     targets = data.iloc[:, -1:].values
@@ -68,7 +68,7 @@ targets_scaled = scaler.fit_transform(targets)
 
 
 # 设置时间序列长度
-seq_length = 8
+seq_length = 128
 
 # 创建时序特征和目标数据
 X = create_sequences(features_scaled, seq_length)
@@ -80,7 +80,7 @@ y = torch.tensor(y, dtype=torch.float32)
 
 
 input_size = 30  # 输入特征的维度
-hidden_size = 8  # LSTM和Informer的隐藏层维度
+hidden_size = 1  # LSTM和Informer的隐藏层维度
 output_size = 1  # 输出的维度
 
 
