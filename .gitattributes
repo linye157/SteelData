@@ -1,0 +1,2 @@
+model/*.pkl filter=lfs diff=lfs merge=lfs -text
+model/Random[[:space:]]Forest-3.pkl filter=lfs diff=lfs merge=lfs -text
